@@ -1,0 +1,5 @@
+population,buildings,sar_auc,full_auc,full_minus_sar_ci_low,full_minus_sar_ci_high
+internal,2492,0.731085,0.727964,-0.016725,0.011749
+external,12941,0.531156,0.540652,-0.014566,0.029730
+libya,7424,0.506138,0.476926,-0.054062,-0.007955
+morocco,5517,0.709383,0.727546,-0.017871,0.054709
