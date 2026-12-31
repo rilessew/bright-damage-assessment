@@ -1,7 +1,7 @@
 # BRIGHT | Building damage assessment from satellite imagery
 
 **Wes Siler · Independent research · December 2026**  
-[Read the four-page research brief](BRIGHT-Research-Brief.pdf) · [Results](results) · [Scoring implementation](score.py)
+[Read the four-page research brief (epoch-six snapshot)](BRIGHT-Research-Brief.pdf) · [Results](results) · [Scoring implementation](score.py)
 
 How much of a better damage score comes from learning which buildings are damaged? A controlled comparison on 142 images from Libya and Morocco used the same 6,284 detector masks throughout.
 
@@ -17,7 +17,7 @@ The system gained 1.0682 percentage points. Expanding the candidate set accounte
 
 - **Experiments 39D and 40B–F.** A four-channel detector used pre-event RGB and post-event radar. T2 combined a 512-dimensional radar embedding with six geometric features. Three MLPs trained with seeds 42, 123 and 2026 contributed equal-weight softmax probabilities. Detector confidence multiplied each class probability. Twenty global row shuffles gave mean mAP 3.0022% and maximum 3.1312%. Shuffling can break image and event structure. This exploratory benchmark was reused to compare 24 configurations. The official evaluator ran locally. There was no hidden-test submission.
 - **Experiments 37E and 38E.** Binary classification used annotated building locations. SAR-only AUC fell from 0.7311 internally to 0.5312 externally. The internal sample was balanced within image. The external sample had natural class frequencies and excluded 45 empty masks. Both population design and geography changed. Intervals in transfer.csv use 10,000 paired image bootstrap draws stratified by event. Only two external events were available.
-- **Experiment 41D.** A separate RGB-only building detector reached 41.3693% class-agnostic mask AP on 101 development images at epoch six. Its integrated three-class score is pending.
+- **Experiment 41D.** A separate RGB-only building detector reached **41.8310% class-agnostic mask AP** at epoch eight, the best of [eight epochs](results/training.csv). On 101 development images with 13,561 evaluable masks, AP50 was 72.99%, AP75 was 43.76% and average recall was 51.53%. Its integrated three-class score is pending.
 
 ## Run the scoring step
 
