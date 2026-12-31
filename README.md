@@ -18,6 +18,35 @@ The evaluator uses different per-image, per-category detection caps for headline
 
 Both Generation 4 variants scored three hypotheses for each of 11,006 masks. Equal divided detector confidence by three. T2 used radar and geometry to weight the classes. T2 improved damaged and destroyed AP but lost enough intact AP to lower overall mAP.
 
+## From satellite imagery to damage labels
+
+```mermaid
+flowchart LR
+  A[Pre-event optical] --> B[Gen 4 Mask R-CNN]
+  B --> C[Building masks and scores]
+  C --> D[Six geometry features]
+  C --> E[Crop radar around each mask]
+  F[Post-event SAR] --> E
+  E --> G[ResNet-18]
+  G --> H[T2 ensemble]
+  D --> H
+  H --> I[Rank three damage classes]
+  C --> I
+```
+
+## Where the models fail · Experiment 42B
+
+The [comparison script](BRIGHT_42B.py) renders optical imagery, radar, reference masks and both models on the same grid. Two scenes from the earlier visual review illustrate different errors. Each 4× zoom maximizes affected reference pixels on a 32-pixel grid. The scenes illustrate failure modes and cannot estimate error rates.
+
+| Scene | Reference buildings | Gen 2 Strong displayed | Gen 4 T2 displayed | What the zoom shows |
+|---|---:|---:|---:|---|
+| Morocco earthquake 309 | 34 | 43 | 45 | Both models label parts of the damaged complex beside the sports field as intact. |
+| Libya flood 32 | 190 | 100 | 117 | T2 marks some reference-intact rooftops as destroyed. |
+
+Counts cover the full tile. Reference counts exclude crowds. Gen 2 filters class scores at 0.50 and has a 100-detection ceiling. Gen 4 filters building scores at 0.50 and displays the highest T2 class. These counts cannot measure recall. The benchmark above scores all three Gen 4 hypotheses.
+
+To regenerate the figures in the original Colab environment, run `%run /content/BRIGHT_42B.py`. The script needs the BRIGHT imagery, benchmark ground truth, manifest and frozen outputs from experiments 39C, 39D, 41E and 41G in their original Drive layout. It checks prediction hashes and writes a PDF, two PNGs and a selection CSV. The repository omits those private inputs.
+
 ## Earlier detector comparison · Experiments 39D–40F
 
 How much of a better damage score comes from learning which buildings are damaged? A controlled comparison on 142 images from Libya and Morocco used the same 6,284 detector masks throughout.
